@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Conversor a peso argentino · BCRA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3fb;--card:#fff;--text:#16213a;--muted:#6b7794;--line:#dbe3f1;--accent:#2f6df6;--accent2:#6aa8ff;--field:#f5f8fe;--shadow:0 20px 50px rgba(47,109,246,.15);--ok:#1a9d5c;--warn:#d9822b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1220;--card:#151d31;--text:#eaf0ff;--muted:#8e9bbd;--line:#25304c;--accent:#5b8cff;--accent2:#8fb4ff;--field:#0f1729;--shadow:0 20px 50px rgba(0,0,0,.5);--ok:#3ccf8e;--warn:#f0a35c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1220;--card:#151d31;--text:#eaf0ff;--muted:#8e9bbd;--line:#25304c;--accent:#5b8cff;--accent2:#8fb4ff;--field:#0f1729;--shadow:0 20px 50px rgba(0,0,0,.5);--ok:#3ccf8e;--warn:#f0a35c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:20px 16px;transition:background .3s,color .3s}
+.card{width:100%;max-width:440px;background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--line);align-self:flex-start;margin-top:4vh}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:1.25rem;margin:0}
+.sub{color:var(--muted);font-size:.85rem;margin-top:2px}
+.theme{border:1px solid var(--line);background:var(--field);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.status{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.status.ok .dot{background:var(--ok)}.status.warn .dot{background:var(--warn)}
+.status button{margin-left:auto;border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:.8rem}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+select,input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font-size:1.05rem;font-family:inherit;outline:none;transition:border-color .2s}
+select:focus,input:focus{border-color:var(--accent)}
+.btn{margin-top:22px;width:100%;padding:16px;border:0;border-radius:16px;font-size:1.05rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 8px 20px rgba(47,109,246,.35);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.result{margin-top:20px;padding:20px;border-radius:18px;background:var(--field);border:1px dashed var(--line);text-align:center}
+.result small{color:var(--muted);display:block}
+.big{font-size:2rem;font-weight:800;margin:6px 0;word-break:break-word;color:var(--accent)}
+.err{color:#e5484d;font-size:.9rem;margin-top:10px;text-align:center;min-height:1em}
+.note{color:var(--muted);font-size:.75rem;margin-top:16px;line-height:1.4;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <div><h1>💱 Conversor a ARS</h1><div class="sub">Cotizaciones oficiales del BCRA</div></div>
+    <button class="theme" id="theme" aria-label="Cambiar tema">🌙</button>
+  </div>
+
+  <div class="status" id="status"><span class="dot"></span><span id="stxt">Consultando al BCRA…</span><button id="refresh" type="button">Actualizar</button></div>
+
+  <label for="cur">Moneda</label>
+  <select id="cur"></select>
+
+  <label for="amt">Monto</label>
+  <input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej: 100">
+
+  <label for="rate">Cotización (1 unidad en ARS)</label>
+  <input id="rate" type="number" inputmode="decimal" min="0" step="any">
+
+  <button class="btn" id="go">Convertir</button>
+  <div class="err" id="err"></div>
+
+  <div class="result" id="res" hidden>
+    <small id="from"></small>
+    <div class="big" id="out"></div>
+    <small id="det"></small>
+  </div>
+
+  <p class="note">Fuente: API de Estadísticas Cambiarias del BCRA (cotización de referencia, no es la del dólar blue ni la de ventanilla bancaria). Si la consulta falla, se usan valores aproximados editables.</p>
+</main>
+
+<script>
+var API="https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones";
+// Valores de respaldo (aproximados) por si la API no responde
+var C=[["USD","Dólar estadounidense",1465],["EUR","Euro",1700],["BRL","Real brasileño",265],["GBP","Libra esterlina",1960],["CLP","Peso chileno",1.55],["UYU","Peso uruguayo",36.5],["MXN","Peso mexicano",78],["CAD","Dólar canadiense",1070],["CHF","Franco suizo",1830],["CNY","Yuan chino",205],["JPY","Yen japonés",9.7],["COP","Peso colombiano",0.37]];
+var live={}; // codigo -> tipoCotizacion
+var $=function(i){return document.getElementById(i)};
+var cur=$("cur"),rate=$("rate"),st=$("status");
+
+C.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0]+" · "+c[1];cur.appendChild(o)});
+function setRate(){var c=C[cur.value];rate.value=live[c[0]]!==undefined?live[c[0]]:c[2]}
+cur.addEventListener("change",setRate);
+
+function setStatus(cls,txt){st.className="status "+cls;$("stxt").textContent=txt}
+function fmt(n,d){return n.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function iso(d){return d.toISOString().slice(0,10)}
+
+async function get(url){
+  var r=await fetch(url,{headers:{"Accept":"application/json"}});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function load(){
+  setStatus("","Consultando al BCRA…");
+  try{
+    var j=await get(API),res=j.results;
+    // Si no hay cotizaciones para hoy, probar días anteriores (fines de semana/feriados)
+    for(var k=1;(!res||!res.detalle||!res.detalle.length)&&k<=7;k++){
+      var d=new Date();d.setDate(d.getDate()-k);
+      j=await get(API+"?fecha="+iso(d));res=j.results;
+    }
+    if(!res||!res.detalle||!res.detalle.length)throw new Error("Sin datos");
+    live={};
+    res.detalle.forEach(function(x){live[x.codigoMoneda]=x.tipoCotizacion});
+    setRate();
+    var f=res.fecha?res.fecha.split("-").reverse().join("/"):"";
+    setStatus("ok","Cotización BCRA del "+f);
+  }catch(e){
+    console.warn("BCRA:",e);
+    try{
+      // Fuente alternativa: dólar oficial (DolarAPI) + cruces internacionales
+      var d=await get("https://dolarapi.com/v1/dolares/oficial");
+      var usd=d.venta;
+      var x=await get("https://open.er-api.com/v6/latest/USD");
+      live={USD:usd};
+      C.forEach(function(c){var u=x.rates&&x.rates[c[0]];if(u&&c[0]!=="USD")live[c[0]]=usd/u});
+      setRate();
+      setStatus("ok","BCRA no disponible desde el navegador. Usando dólar oficial y cruces internacionales.");
+    }catch(e2){
+      console.warn("Alternativa:",e2);
+      live={};setRate();
+      setStatus("warn","Sin conexión a las cotizaciones ("+(e2&&e2.message||"error")+"). Usando valores aproximados.");
+    }
+  }
+}
+$("refresh").addEventListener("click",load);
+
+function convert(){
+  var a=parseFloat($("amt").value),r=parseFloat(rate.value),c=C[cur.value];
+  $("err").textContent="";
+  if(isNaN(a)||a<0){$("err").textContent="Ingresá un monto válido.";$("res").hidden=true;return}
+  if(!(r>0)){$("err").textContent="La cotización debe ser mayor a 0.";$("res").hidden=true;return}
+  $("from").textContent=fmt(a,2)+" "+c[0]+" equivalen a";
+  $("out").textContent="$ "+fmt(a*r,2)+" ARS";
+  $("det").textContent="1 "+c[0]+" = $ "+fmt(r,r<10?4:2)+" ARS";
+  $("res").hidden=false;
+}
+$("go").addEventListener("click",convert);
+$("amt").addEventListener("keydown",function(e){if(e.key==="Enter")convert()});
+
+var root=document.documentElement,btn=$("theme");
+var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+function applyTheme(){root.setAttribute("data-theme",dark?"dark":"light");btn.textContent=dark?"☀️":"🌙"}
+btn.addEventListener("click",function(){dark=!dark;applyTheme()});
+applyTheme();setRate();load();
+</script>
+</body>
+</html>

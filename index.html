@@ -2,140 +2,209 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Conversor a peso argentino · BCRA</title>
+<title>Conversor a peso argentino</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef3fb;--card:#fff;--text:#16213a;--muted:#6b7794;--line:#dbe3f1;--accent:#2f6df6;--accent2:#6aa8ff;--field:#f5f8fe;--shadow:0 20px 50px rgba(47,109,246,.15);--ok:#1a9d5c;--warn:#d9822b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1220;--card:#151d31;--text:#eaf0ff;--muted:#8e9bbd;--line:#25304c;--accent:#5b8cff;--accent2:#8fb4ff;--field:#0f1729;--shadow:0 20px 50px rgba(0,0,0,.5);--ok:#3ccf8e;--warn:#f0a35c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1220;--card:#151d31;--text:#eaf0ff;--muted:#8e9bbd;--line:#25304c;--accent:#5b8cff;--accent2:#8fb4ff;--field:#0f1729;--shadow:0 20px 50px rgba(0,0,0,.5);--ok:#3ccf8e;--warn:#f0a35c}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:20px 16px;transition:background .3s,color .3s}
-.card{width:100%;max-width:440px;background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--line);align-self:flex-start;margin-top:4vh}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{font-size:1.25rem;margin:0}
-.sub{color:var(--muted);font-size:.85rem;margin-top:2px}
-.theme{border:1px solid var(--line);background:var(--field);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer}
-.status{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
-.status.ok .dot{background:var(--ok)}.status.warn .dot{background:var(--warn)}
-.status button{margin-left:auto;border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:.8rem}
-label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em}
-select,input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font-size:1.05rem;font-family:inherit;outline:none;transition:border-color .2s}
-select:focus,input:focus{border-color:var(--accent)}
-.btn{margin-top:22px;width:100%;padding:16px;border:0;border-radius:16px;font-size:1.05rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 8px 20px rgba(47,109,246,.35);transition:transform .15s}
-.btn:active{transform:scale(.98)}
-.result{margin-top:20px;padding:20px;border-radius:18px;background:var(--field);border:1px dashed var(--line);text-align:center}
-.result small{color:var(--muted);display:block}
-.big{font-size:2rem;font-weight:800;margin:6px 0;word-break:break-word;color:var(--accent)}
-.err{color:#e5484d;font-size:.9rem;margin-top:10px;text-align:center;min-height:1em}
-.note{color:var(--muted);font-size:.75rem;margin-top:16px;line-height:1.4;text-align:center}
+:root{--bg1:#e9efff;--bg2:#fdf1ff;--card:rgba(255,255,255,.78);--text:#14183a;--muted:#6a7094;--line:rgba(80,90,160,.18);--field:rgba(255,255,255,.9);--a1:#4f46e5;--a2:#06b6d4;--a3:#ec4899;--ok:#12a36a;--warn:#e08a22;--shadow:0 24px 60px rgba(79,70,229,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#0a0d24;--bg2:#1a0f2e;--card:rgba(24,28,62,.72);--text:#eef0ff;--muted:#9aa2d0;--line:rgba(140,150,255,.2);--field:rgba(12,15,40,.7);--a1:#7c83ff;--a2:#22d3ee;--a3:#f472b6;--ok:#3ddc97;--warn:#f5a85a;--shadow:0 24px 60px rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#0a0d24;--bg2:#1a0f2e;--card:rgba(24,28,62,.72);--text:#eef0ff;--muted:#9aa2d0;--line:rgba(140,150,255,.2);--field:rgba(12,15,40,.7);--a1:#7c83ff;--a2:#22d3ee;--a3:#f472b6;--ok:#3ddc97;--warn:#f5a85a;--shadow:0 24px 60px rgba(0,0,0,.55)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));overflow-x:hidden;transition:background .4s}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:260px;height:260px;background:var(--a1);top:-60px;left:-70px}
+.b2{width:240px;height:240px;background:var(--a2);bottom:-60px;right:-60px;animation-delay:-5s}
+.b3{width:200px;height:200px;background:var(--a3);top:45%;left:55%;opacity:.35;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-35px) scale(1.12)}}
+.card{position:relative;z-index:1;width:100%;max-width:430px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.2rem;margin:0;font-weight:800;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:.75rem;color:var(--muted);margin-top:1px}
+.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--text);font-size:1.05rem;cursor:pointer;transition:transform .4s}
+.theme:active{transform:rotate(200deg) scale(.9)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 12px}
+.tile{position:relative;border:1.5px solid var(--line);background:var(--field);color:var(--text);border-radius:16px;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .25s,border-color .25s}
+.tile .fl{font-size:1.65rem;line-height:1}
+.tile .lb{font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.tile .bd{position:absolute;top:-7px;right:-3px;font-size:.5rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#06b6d4);padding:2px 5px;border-radius:8px}
+.tile:active{transform:scale(.93)}
+.tile.on{border-color:transparent;background:linear-gradient(var(--field),var(--field)) padding-box,linear-gradient(135deg,var(--a1),var(--a2),var(--a3)) border-box;box-shadow:0 8px 22px rgba(79,70,229,.35);transform:translateY(-3px) scale(1.06);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.tile.on .lb{color:var(--text)}
+@keyframes pop{0%{transform:scale(.9)}100%{transform:translateY(-3px) scale(1.06)}}
+.sel{font-size:.78rem;color:var(--muted);margin:0 2px 6px;font-weight:600}
+.sel b{color:var(--text)}
+.inp{position:relative}
+.inp span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--a1);font-size:.95rem;pointer-events:none}
+input{width:100%;padding:15px 14px 15px 58px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font-size:1.35rem;font-weight:700;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(124,131,255,.2)}
+.btn{position:relative;overflow:hidden;margin-top:10px;width:100%;padding:15px;border:0;border-radius:16px;font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:.02em;background:linear-gradient(135deg,var(--a1),var(--a2));background-size:200% 200%;cursor:pointer;box-shadow:0 10px 24px rgba(79,70,229,.4);animation:pulse 2.6s ease-in-out infinite;transition:transform .15s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(79,70,229,.4)}50%{box-shadow:0 10px 34px rgba(6,182,212,.55)}}
+.btn:active{transform:scale(.97)}
+.err{color:#ef4455;font-size:.8rem;text-align:center;min-height:1.1em;margin-top:6px;font-weight:600}
+.res{margin-top:2px;padding:14px 12px;border-radius:20px;text-align:center;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,70,229,.14),rgba(6,182,212,.14))}
+.res small{display:block;color:var(--muted);font-size:.78rem}
+.big{font-size:2.15rem;font-weight:900;margin:3px 0;word-break:break-word;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(.85);opacity:.4}100%{transform:scale(1);opacity:1}}
+.rate{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin-top:2px}
+.rate button{border:0;background:none;color:var(--a1);font-weight:700;cursor:pointer;font-size:.74rem;padding:2px 4px}
+.edit{display:none;margin-top:8px}
+.edit.show{display:block}
+.edit input{font-size:.95rem;padding:10px 12px;font-weight:600}
+.status{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.7rem;color:var(--muted);line-height:1.25}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.status.ok .dot{background:var(--ok);animation:blink 2s infinite}
+.status.warn .dot{background:var(--warn)}
+@keyframes blink{50%{opacity:.35}}
+.status button{margin-left:auto;border:0;background:none;color:var(--a1);font-weight:700;font-size:.72rem;cursor:pointer;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-height:640px){.tiles{margin:10px 0 8px}.big{font-size:1.8rem}input{padding-top:11px;padding-bottom:11px}}
 </style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <main class="card">
   <div class="top">
-    <div><h1>💱 Conversor a ARS</h1><div class="sub">Cotizaciones oficiales del BCRA</div></div>
+    <div><h1>💱 Convertí a pesos</h1><div class="sub">Elegí la moneda, poné el monto y listo</div></div>
     <button class="theme" id="theme" aria-label="Cambiar tema">🌙</button>
   </div>
 
-  <div class="status" id="status"><span class="dot"></span><span id="stxt">Consultando al BCRA…</span><button id="refresh" type="button">Actualizar</button></div>
+  <div class="tiles" id="tiles" role="radiogroup" aria-label="Moneda"></div>
 
-  <label for="cur">Moneda</label>
-  <select id="cur"></select>
+  <div class="sel" id="sel"></div>
+  <div class="inp"><span id="sym">USD</span><input id="amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
 
-  <label for="amt">Monto</label>
-  <input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej: 100">
-
-  <label for="rate">Cotización (1 unidad en ARS)</label>
-  <input id="rate" type="number" inputmode="decimal" min="0" step="any">
-
-  <button class="btn" id="go">Convertir</button>
+  <button class="btn" id="go" type="button">Convertir</button>
   <div class="err" id="err"></div>
 
-  <div class="result" id="res" hidden>
-    <small id="from"></small>
-    <div class="big" id="out"></div>
-    <small id="det"></small>
+  <div class="res">
+    <small id="from">Tu resultado aparece acá</small>
+    <div class="big" id="out">$ 0,00</div>
+    <small>pesos argentinos (ARS)</small>
+    <div class="rate"><span id="rtxt"></span><button id="ed" type="button">✎ ajustar</button></div>
+    <div class="edit" id="edit"><input id="rate" type="text" inputmode="decimal" aria-label="Cotización"></div>
   </div>
 
-  <p class="note">Fuente: API de Estadísticas Cambiarias del BCRA (cotización de referencia, no es la del dólar blue ni la de ventanilla bancaria). Si la consulta falla, se usan valores aproximados editables.</p>
+  <div class="status" id="status"><span class="dot"></span><span id="stxt">Consultando cotizaciones…</span><button id="refresh" type="button">Actualizar</button></div>
 </main>
 
 <script>
-var API="https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones";
-// Valores de respaldo (aproximados) por si la API no responde
-var C=[["USD","Dólar estadounidense",1465],["EUR","Euro",1700],["BRL","Real brasileño",265],["GBP","Libra esterlina",1960],["CLP","Peso chileno",1.55],["UYU","Peso uruguayo",36.5],["MXN","Peso mexicano",78],["CAD","Dólar canadiense",1070],["CHF","Franco suizo",1830],["CNY","Yuan chino",205],["JPY","Yen japonés",9.7],["COP","Peso colombiano",0.37]];
-var live={}; // codigo -> tipoCotizacion
+var BCRA="https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones";
+var CUR=[
+ {k:"USDO",f:"🇺🇸",lb:"Oficial",n:"Dólar oficial",s:"USD",r:1465,bc:"USD"},
+ {k:"USDB",f:"🇺🇸",lb:"Blue",n:"Dólar blue",s:"USD",r:1500,badge:1},
+ {k:"PYG",f:"🇵🇾",lb:"Guaraní",n:"Guaraní",s:"PYG",r:0.195,bc:"PYG"},
+ {k:"BRL",f:"🇧🇷",lb:"Real",n:"Real brasileño",s:"BRL",r:265,bc:"BRL"},
+ {k:"CLP",f:"🇨🇱",lb:"Chileno",n:"Peso chileno",s:"CLP",r:1.55,bc:"CLP"}];
+var live={},src={},sel=0,shown=false,manual={};
 var $=function(i){return document.getElementById(i)};
-var cur=$("cur"),rate=$("rate"),st=$("status");
 
-C.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0]+" · "+c[1];cur.appendChild(o)});
-function setRate(){var c=C[cur.value];rate.value=live[c[0]]!==undefined?live[c[0]]:c[2]}
-cur.addEventListener("change",setRate);
-
-function setStatus(cls,txt){st.className="status "+cls;$("stxt").textContent=txt}
 function fmt(n,d){return n.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function rd(r){return r<1?4:(r<10?3:2)}
 function iso(d){return d.toISOString().slice(0,10)}
+function num(s){s=String(s).replace(/\s/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");return parseFloat(s)}
+function getRate(i){var c=CUR[i];return manual[c.k]!==undefined?manual[c.k]:(live[c.k]!==undefined?live[c.k]:c.r)}
+function srcOf(i){var c=CUR[i];return manual[c.k]!==undefined?"manual":(src[c.k]||"aproximada")}
 
+function drawTiles(){
+  var t=$("tiles");t.innerHTML="";
+  CUR.forEach(function(c,i){
+    var b=document.createElement("button");b.type="button";b.className="tile"+(i===sel?" on":"");
+    b.setAttribute("role","radio");b.setAttribute("aria-checked",i===sel);b.setAttribute("aria-label",c.n);
+    b.innerHTML=(c.badge?'<span class="bd">BLUE</span>':'')+'<span class="fl">'+c.f+'</span><span class="lb">'+c.lb+'</span>';
+    b.onclick=function(){sel=i;drawTiles();info();if(shown)convert()};
+    t.appendChild(b);
+  });
+}
+function info(){
+  var c=CUR[sel],r=getRate(sel);
+  $("sel").innerHTML="Convertir <b>"+c.n+"</b> → pesos argentinos";
+  $("sym").textContent=c.s;
+  $("rtxt").textContent="1 "+c.s+(c.badge?" blue":"")+" = $ "+fmt(r,rd(r))+" · "+srcOf(sel);
+  $("rate").value=String(r).replace(".",",");
+  $("amt").style.paddingLeft=(c.s.length*12+26)+"px";
+}
+var raf;
+function countUp(el,to){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="$ "+fmt(to,2);return}
+  var t0=performance.now(),D=650;cancelAnimationFrame(raf);
+  el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");
+  (function step(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent="$ "+fmt(to*e,2);if(p<1)raf=requestAnimationFrame(step)})(t0);
+}
+function convert(){
+  var a=num($("amt").value),r=getRate(sel),c=CUR[sel];
+  $("err").textContent="";
+  if(isNaN(a)||a<0){$("err").textContent="Ingresá un monto válido";return}
+  shown=true;
+  $("from").textContent=fmt(a,a%1?2:0)+" "+c.s+(c.badge?" blue":"")+" equivalen a";
+  countUp($("out"),a*r);
+}
+$("go").onclick=convert;
+$("amt").addEventListener("keydown",function(e){if(e.key==="Enter")convert()});
+$("ed").onclick=function(){$("edit").classList.toggle("show")};
+$("rate").addEventListener("input",function(){
+  var v=num(this.value),k=CUR[sel].k;
+  if(v>0){manual[k]=v}else{delete manual[k]}
+  var r=getRate(sel);$("rtxt").textContent="1 "+CUR[sel].s+(CUR[sel].badge?" blue":"")+" = $ "+fmt(r,rd(r))+" · "+srcOf(sel);
+  if(shown)convert();
+});
+
+function setStatus(cls,txt){$("status").className="status "+cls;$("stxt").textContent=txt}
 async function get(url){
-  var r=await fetch(url,{headers:{"Accept":"application/json"}});
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  return r.json();
+  var ac=new AbortController(),t=setTimeout(function(){ac.abort()},9000);
+  try{var r=await fetch(url,{headers:{"Accept":"application/json"},signal:ac.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}
+  finally{clearTimeout(t)}
 }
 async function load(){
-  setStatus("","Consultando al BCRA…");
+  setStatus("","Consultando cotizaciones…");
+  live={};src={};var parts=[],fecha="";
+  // 1) BCRA: oficial, guaraní, real, chileno
   try{
-    var j=await get(API),res=j.results;
-    // Si no hay cotizaciones para hoy, probar días anteriores (fines de semana/feriados)
+    var j=await get(BCRA),res=j.results;
     for(var k=1;(!res||!res.detalle||!res.detalle.length)&&k<=7;k++){
-      var d=new Date();d.setDate(d.getDate()-k);
-      j=await get(API+"?fecha="+iso(d));res=j.results;
+      var d=new Date();d.setDate(d.getDate()-k);j=await get(BCRA+"?fecha="+iso(d));res=j.results}
+    if(res&&res.detalle){
+      res.detalle.forEach(function(x){CUR.forEach(function(c){if(c.bc===x.codigoMoneda&&x.tipoCotizacion>0){live[c.k]=x.tipoCotizacion;src[c.k]="BCRA"}})});
+      if(res.fecha)fecha=res.fecha.split("-").reverse().join("/");
     }
-    if(!res||!res.detalle||!res.detalle.length)throw new Error("Sin datos");
-    live={};
-    res.detalle.forEach(function(x){live[x.codigoMoneda]=x.tipoCotizacion});
-    setRate();
-    var f=res.fecha?res.fecha.split("-").reverse().join("/"):"";
-    setStatus("ok","Cotización BCRA del "+f);
-  }catch(e){
-    console.warn("BCRA:",e);
+  }catch(e){console.warn("BCRA",e)}
+  // 2) DolarAPI: blue (o MEP) y, si falta, oficial
+  var usdO=live.USDO;
+  try{
+    var dd=await get("https://dolarapi.com/v1/dolares");
+    var by=function(c){return dd.filter(function(x){return x.casa===c})[0]};
+    var bl=by("blue"),mep=by("bolsa"),of=by("oficial");
+    if(bl&&bl.venta>0){live.USDB=bl.venta;src.USDB="blue · DolarAPI"}
+    else if(mep&&mep.venta>0){live.USDB=mep.venta;src.USDB="MEP (blue no disponible)"}
+    if(!live.USDO&&of&&of.venta>0){live.USDO=of.venta;src.USDO="oficial · DolarAPI"}
+    usdO=live.USDO;
+  }catch(e){console.warn("DolarAPI",e)}
+  // 3) Cruces internacionales para lo que falte
+  var falta=CUR.filter(function(c){return c.bc&&c.k!=="USDO"&&live[c.k]===undefined});
+  if(falta.length&&usdO){
     try{
-      // Fuente alternativa: dólar oficial (DolarAPI) + cruces internacionales
-      var d=await get("https://dolarapi.com/v1/dolares/oficial");
-      var usd=d.venta;
       var x=await get("https://open.er-api.com/v6/latest/USD");
-      live={USD:usd};
-      C.forEach(function(c){var u=x.rates&&x.rates[c[0]];if(u&&c[0]!=="USD")live[c[0]]=usd/u});
-      setRate();
-      setStatus("ok","BCRA no disponible desde el navegador. Usando dólar oficial y cruces internacionales.");
-    }catch(e2){
-      console.warn("Alternativa:",e2);
-      live={};setRate();
-      setStatus("warn","Sin conexión a las cotizaciones ("+(e2&&e2.message||"error")+"). Usando valores aproximados.");
-    }
+      falta.forEach(function(c){var u=x.rates&&x.rates[c.bc];if(u){live[c.k]=usdO/u;src[c.k]="cruce internacional"}});
+    }catch(e){console.warn("er-api",e)}
   }
+  info();if(shown)convert();
+  var ok=Object.keys(live).length;
+  if(ok>=CUR.length){setStatus("ok","Cotizaciones en vivo"+(fecha?" · BCRA "+fecha:""))}
+  else if(ok>0){setStatus("warn","Algunas cotizaciones son aproximadas ("+ (CUR.length-ok) +"). Podés ajustarlas con ✎")}
+  else{setStatus("warn","Sin conexión a las cotizaciones. Usando valores aproximados.")}
 }
-$("refresh").addEventListener("click",load);
-
-function convert(){
-  var a=parseFloat($("amt").value),r=parseFloat(rate.value),c=C[cur.value];
-  $("err").textContent="";
-  if(isNaN(a)||a<0){$("err").textContent="Ingresá un monto válido.";$("res").hidden=true;return}
-  if(!(r>0)){$("err").textContent="La cotización debe ser mayor a 0.";$("res").hidden=true;return}
-  $("from").textContent=fmt(a,2)+" "+c[0]+" equivalen a";
-  $("out").textContent="$ "+fmt(a*r,2)+" ARS";
-  $("det").textContent="1 "+c[0]+" = $ "+fmt(r,r<10?4:2)+" ARS";
-  $("res").hidden=false;
-}
-$("go").addEventListener("click",convert);
-$("amt").addEventListener("keydown",function(e){if(e.key==="Enter")convert()});
+$("refresh").onclick=load;
 
 var root=document.documentElement,btn=$("theme");
-var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
 function applyTheme(){root.setAttribute("data-theme",dark?"dark":"light");btn.textContent=dark?"☀️":"🌙"}
-btn.addEventListener("click",function(){dark=!dark;applyTheme()});
-applyTheme();setRate();load();
+btn.onclick=function(){dark=!dark;applyTheme()};
+applyTheme();drawTiles();info();load();
 </script>
 </body>
 </html>
